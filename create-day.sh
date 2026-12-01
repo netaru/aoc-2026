@@ -22,7 +22,7 @@ if [ -d "$day_folder" ]; then
 fi
 
 mkdir "$day_folder"
-touch "$day_folder/test.txt"
+awk '/begin_example/,/end_example/{if(!/_example/)print}' instructions.org > "$day_folder/test.txt"
 get-aoc-input "$year" "$1" "$day_folder"
 mv instructions.org "$day_folder/instructions.org"
 
