@@ -522,6 +522,11 @@ auto sort(auto &c, auto comp = std::less()) {
     return c;
 }
 
+auto sort(auto &&c, auto comp = std::less()) {
+    std::sort(c.begin(), c.end(), comp);
+    return c;
+}
+
 inline poses merge(poses lhs, poses rhs) {
     rs::copy(lhs, std::inserter(rhs, rhs.begin()));
     return rhs;
