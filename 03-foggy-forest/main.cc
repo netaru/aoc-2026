@@ -22,13 +22,13 @@ auto count_squares(const auto &trees, const pos &current) {
     auto predicate = [&trees, &current](const pos &p) {
         return dave::x(p) >= 1 && (dave::y(p) == 0 || (part == 2 && dave::y(p) > 0)) && is_square(trees, current, p);
     };
-    return rs::count_if(trees | dave::map(change_origin), predicate);
+    return rs::count_if(trees | vs::transform(change_origin), predicate);
 }
 
 template <int part>
 auto count_squares(const auto &trees) {
     return rs::fold_left(
-            trees | dave::map([&trees](const auto &p) { return count_squares<part>(trees, p); }), 0, plus{});
+            trees | vs::transform([&trees](const auto &p) { return count_squares<part>(trees, p); }), 0, plus{});
 }
 
 int main(int argc, char *argv[]) {

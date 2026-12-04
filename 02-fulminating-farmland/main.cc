@@ -18,7 +18,7 @@ auto run(string s) {
         pos = npos;
         return result;
     };
-    return rs::fold_left(s | dave::map(fn), 0, plus{});
+    return rs::fold_left(s | vs::transform(fn), 0, plus{});
 }
 
 int main(int argc, char *argv[]) {

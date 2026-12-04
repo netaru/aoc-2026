@@ -9,8 +9,7 @@ using namespace std;
 
 auto frequencies(auto values) {
     return dave::sort(values) | vs::chunk_by(equal_to{}) |
-           dave::map([](auto chunk) -> pair<i64, i64> { return { chunk[0], rs::size(chunk) }; }) |
-           rs::to<vector>();
+           vs::transform([](auto chunk) -> pair<i64, i64> { return { chunk[0], rs::size(chunk) }; }) | rs::to<vector>();
 }
 
 auto sort_shed(auto values) {
