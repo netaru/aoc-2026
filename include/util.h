@@ -302,6 +302,11 @@ struct plane {
         return {};
     }
 
+    std::vector<T> get(std::vector<pos> ps) const {
+        return ps | vs::filter([this](pos p) { return valid(p); }) |
+               vs::transform([this](pos p) { return data[p.imag()][p.real()]; }) | rs::to<std::vector>();
+    }
+
     void add_row(auto row) { data.push_back({ row.cbegin(), row.cend() }); }
     std::vector<std::string> rows() { return split(as_string(), "\n"); }
     std::vector<std::string> columns() {
@@ -396,6 +401,10 @@ struct plane {
         return s;
     }
 
+    std::vector<pos> neighbours(pos at) {
+        return add(at, cardinal) | vs::filter([this](pos p) { return valid(p); }) | rs::to<std::vector>();
+    }
+
     std::vector<pos> line(pos from, pos to) {
         std::vector<pos> result{ from };
         for (pos delta = from - to, at = from + delta; valid(at); at += delta) { result.push_back(at); }
@@ -438,6 +447,11 @@ struct plane {
     std::vector<pos> corners() {
         i64 mn = 0, mx = static_cast<i64>(data.size() - 1);
         return { { pos{ mn, mn }, pos{ mn, mx }, pos{ mx, mn }, pos{ mx, mx } } };
+    }
+
+    pos middle() {
+        i64 my = static_cast<i64>(data.size()), mx = static_cast<i64>(data[0].size());
+        return { mx / 2, my / 2 };
     }
 
     std::string as_string() { return join(data, "\n"); }
