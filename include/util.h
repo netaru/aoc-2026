@@ -107,7 +107,10 @@ template <typename T>
 std::string join(const T &, std::string_view = " ");
 
 namespace std {
-inline std::string to_string(const std::complex<i64> &p) { return std::format("[{}, {}]", p.real(), p.imag()); }
+template <typename T>
+inline std::string to_string(const std::complex<T> &p) {
+    return std::format("[{}, {}]", p.real(), p.imag());
+}
 
 inline std::string to_string(const std::vector<char> &vec) { return std::string{ vec.begin(), vec.end() }; }
 
